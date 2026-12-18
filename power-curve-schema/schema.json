@@ -1483,7 +1483,7 @@
               },
               "power": {
                 "title": "Power Curve",
-                "description": "Electrical power values [kW], defined as an N-D array (where N is the number of independent parameters) at the sample points described in the `parameters` property.",
+                "description": "Electrical power values [W], defined as an N-D array (where N is the number of independent parameters) at the sample points described in the `parameters` property.",
                 "$ref": "#/$defs/arrays/ndarray"
               },
               "thrust_coefficient": {
