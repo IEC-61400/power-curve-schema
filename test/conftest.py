@@ -73,15 +73,13 @@ def valid_cuts():
 
 @pytest.fixture
 def third_octave_noise():
+    """Acoustic emissions given at one-third-octave band intervals, for six wind speeds and thirty frequency bands"""
     # fmt: off
     return {
-        "margin": 2, # Margin in decibels - I'm not sure we need this on the power curve side, it should be a calculation input for some applications (depends on sensitivity of site etc)...?
-        "weighting": "A", # What does this mean?
-        # "one_third_octave": True, # Redundant on the sound_power_level matrix size
-        # If octave, the 10 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
-        # If one_third_octave, the 30 frequencies are: [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]
+        "margin": 2,
+        "weighting": "A",
         "wind_speed": [5, 6, 7, 8, 9, 10],
-        "reference": "Nacelle", # Included for clarity of reference location even if there's only one option - TBC if we need to provide other references?
+        "frequency": [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000],
         "sound_power_level": [
             [8.3, 13.6, 18.4, 45.6, 53.4, 62.2, 71.4, 71.2, 75.1, 80, 84.5, 88.3, 90.7, 92.5, 93.1, 93.8, 93.2, 92.2, 90.6, 88.1, 85.8, 83.5, 80.3, 77.6, 52.9, 51.9, 50.5, 48.7, 46.4, 43.7],
             [8.3, 13.6, 18.4, 48.3, 55.8, 62.9, 75.2, 76, 79.3, 84.4, 88.7, 92.2, 94.1, 96, 96.1, 96.3, 95.7, 94.7, 93.3, 91.1, 89, 87.2, 84.3, 80.5, 52.9, 51.9, 50.5, 48.7, 46.4, 43.7],
@@ -89,47 +87,41 @@ def third_octave_noise():
             [8.3,13.6,18.4,49,57.2,64.6,76.6,77.4,81,85.6,89.5,92.8,94.4,96.7,96.6,96.8,96.8,96,94.7,91.9,89.7,87.6,84.7,53.5,52.9,51.9,50.5,48.7,46.4,43.7],
             [8.3,13.6,18.4,49.4,56.8,63.4,73.9,75.2,78.6,82.3,86,89.9,91.3,94.4,95.5,96.5,97.7,97.3,95.9,93.1,90.5,87.8,85.1,84.4,52.9,51.9,50.5,48.7,46.4,43.7],
             [8.3,13.6,18.4,48.5,56,62.8,72.5,74,77.1,80.3,83.1,87.4,89,92.7,94.3,95.7,97.2,96.7,95.3,92.5,89.9,54.2,54,53.5,52.9,51.9,50.5,48.7,46.4,43.7]
-        ],
-        # Question - is this a straightforward sum of the octave or third-octave? If so is this redundant data?
-        "total_sound_power_level": [101.7, 104.7, 105.5, 105.5, 105.2, 104.2]
+        ]
     }
     # fmt: on
 
 
 @pytest.fixture
 def octave_noise():
+    """Acoustic emissions given at full-octave band intervals, for six wind speeds and eleven frequency bands"""
     # fmt: off
     return {
-        "margin": 2, # Margin in decibels - I'm not sure we need this on the power curve side, it should be a calculation input for some applications (depends on sensitivity of site etc)...?
-        "weighting": "A", # What does this mean?
-        # "one_third_octave": False,  # Redundant on the sound_power_level matrix size
-        # If octave, the 10 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
-        # If one_third_octave, the 30 frequencies are: [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]
-        "reference": "Nacelle", # Included for clarity of reference location even if there's only one option - TBC if we need to provide other references?
+        "margin": 2,
+        "weighting": "A",
+        "frequency": [16, 31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
         "wind_speed": [5, 6, 7, 8, 9, 10],
         "sound_power_level": [
-            [19.9, 62.8, 77.7, 90.2, 97.0, 97.9, 93.4, 85.9, 56.6, 51.5],
-            [19.9, 63.8, 82.0, 94.3, 100.3, 100.4, 96.3, 89.6, 56.6, 51.5],
-            [19.9, 65.4, 83.9, 95.5, 101.1, 101.1, 97.1, 90.5, 56.6, 51.5],
-            [19.9, 65.4, 83.6, 95.0, 100.8, 101.3, 97.4, 89.4, 56.6, 51.5],
-            [19.9, 64.4, 81.1, 91.9, 98.8, 102.0, 98.5, 90.8, 56.6, 51.5],
-            [19.9, 63.8, 79.7, 89.3, 97.3, 101.3, 97.9, 58.7, 56.6, 51.5]
-        ],
-        # Question - is this a straightforward sum of the octave or third-octave? If so is this redundant data?
-        "total_sound_power_level": [101.7, 104.7, 105.5, 105.5, 105.2, 104.2]
+            [5.2, 19.7, 62.8, 77.7, 90.2, 97.0, 97.9, 93.4, 85.9, 56.6, 51.5],
+            [5.3, 19.8, 63.8, 82.0, 94.3, 100.3, 100.4, 96.3, 89.6, 56.6, 51.3],
+            [5.4, 19.8, 65.4, 83.9, 95.5, 101.1, 101.1, 97.1, 90.5, 56.6, 51.5],
+            [5.3, 19.9, 65.4, 83.6, 95.0, 100.8, 101.3, 97.4, 89.4, 56.6, 51.4],
+            [5.2, 19.8, 64.4, 81.1, 91.9, 98.8, 102.0, 98.5, 90.8, 56.6, 51.5],
+            [5.1, 19.6, 63.8, 79.7, 89.3, 97.3, 101.3, 97.9, 58.7, 56.6, 51.6]
+        ]
     }
     # fmt: on
 
 
 @pytest.fixture
 def total_noise():
+    """Acoustic emissions given as total sound power level only, for six wind speeds"""
     # fmt: off
     return {
-        "margin": 2, # Margin in decibels - I'm not sure we need this on the power curve side, it should be a calculation input for some applications (depends on sensitivity of site etc)...?
-        "weighting": "A", # What does this mean? Is it still relevant if only totals are provided?
-        "reference": "Nacelle", # Included for clarity of reference location even if there's only one option - TBC if we need to provide other references?
+        "margin": 2,
+        "weighting": "A",
         "wind_speed": [5, 6, 7, 8, 9, 10],
-        "total_sound_power_level": [101.7, 104.7, 105.5, 105.5, 105.2, 104.2]
+        "sound_power_level": [101.7, 104.7, 105.5, 105.5, 105.2, 104.2]
     }
     # fmt: on
 
@@ -283,6 +275,24 @@ def loaded_generic_120_3():
 def generic_120_3(loaded_generic_120_3):
     """A fresh deep copy of the generic 120m 3.45MW turbine as a test instance"""
     return copy.deepcopy(loaded_generic_120_3)
+
+
+@pytest.fixture(scope="session")
+def loaded_generic_120_3_with_acoustic_emissions():
+    """Provides the generic 120m 3.45MW turbine with acoustic emissions as a test instance, loaded from disc only once per session
+    NOTE: Do not use this fixture directly, to avoid mutation of fixtures for other tests.
+    Instead, use a deep copy of this fixture (to accelerate tests copmared to loading from disc on each test).
+    """
+
+    with open(os.path.join(ROOT_DIR, "power-curve-schema", "examples", "generic-120-3-with-acoustic-emissions.json"), 'r', encoding="utf-8") as fp:
+        instance = json.load(fp)
+    return instance
+
+
+@pytest.fixture()
+def generic_120_3_with_acoustic_emissions(loaded_generic_120_3_with_acoustic_emissions):
+    """A fresh deep copy of the generic 120m 3.45MW turbine with acoustic emissions as a test instance"""
+    return copy.deepcopy(loaded_generic_120_3_with_acoustic_emissions)
 
 
 @pytest.fixture(scope="session")
