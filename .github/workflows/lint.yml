@@ -8,15 +8,18 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: "Install jsonschema CLI"
-        uses: sourcemeta/jsonschema@v9.3.0
+        uses: sourcemeta/jsonschema@v17.3.3
     
       - name: "Checkout code"
         uses: actions/checkout@v7
 
-      # The description_trailing_period rule (which requires that no description ends with a full stop)
-      # is excluded, because this schema uses a different convention:
-      #   - a description containing more than one sentence ends with a full stop
-      #   - a description that is a single sentence or phrase does not
+      # Some lint rules are excluded, in the `lint.exclude` property of the jsonschema.json file at the
+      # root of this repository. The reason for each exclusion is given in CONTRIBUTING.md.
       - name: "Lint JSONSchema"
-        run: "jsonschema lint ./power-curve-schema/schema.json --exclude description_trailing_period"
-        
+        run: "jsonschema lint ./power-curve-schema/schema.json"
+
+      # All JSON documents in this repository (the schema, the examples and configuration files) are
+      # formatted with Prettier. To fix a failure here, run `npx prettier@3.10.3 --write "**/*.json"` and
+      # commit the result.
+      - name: "Check formatting of JSON documents"
+        run: 'npx --yes prettier@3.10.3 --check "**/*.json"'
