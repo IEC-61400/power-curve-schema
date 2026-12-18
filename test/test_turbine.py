@@ -57,7 +57,7 @@ def test_non_blankable_properties(subschema, generic_turbine, property):
     generic_turbine["turbine"][property] = ""
     with pytest.raises(ValidationError) as e:
         validate(instance=generic_turbine, schema=subschema)
-    assert "is too short" in str(e)
+    assert e.value.validator == "minLength"
 
 
 @pytest.mark.parametrize(
