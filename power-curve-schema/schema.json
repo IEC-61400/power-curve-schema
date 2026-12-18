@@ -1641,7 +1641,7 @@
                         "maxItems": 19
                       },
                       "sound_power_level": {
-                        "title": "Sound Power Level (one-third octave intervals)",
+                        "title": "Sound Power Level (full octave intervals)",
                         "description": "The sound power level [db], specified as a matrix for the given ranges of wind speed and frequency. Total sound power level can be derived by summation along the frequency dimension using the logarithmic method.",
                         "$comment": "The sound_power_level property is not strictly required for the same reason that its parent, the `acoustic_emissions` property is not required (some existing power curves provide total sound power level only). It is however strongly recommended, again for the same reason.",
                         "type": "array",
