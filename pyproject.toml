@@ -1,6 +1,6 @@
 [project]
 name = "power-curve-schema"
-version = "0.1.0"
+version = "1.0.0"
 description = "A schema for describing power curves, and associated tests."
 authors = [{ name = "Tom Clark", email = "tom@octue.com" }]
 license = "MIT"

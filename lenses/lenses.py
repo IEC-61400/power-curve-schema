@@ -140,8 +140,8 @@ def _convert_dcmi_term_to_term_name(doc):
     return doc
 
 
-def alpha_3_to_alpha_4(doc):
-    """Convert documents compliant with alpha-3 to documents compliant with alpha-4"""
+def alpha_3_to_1_0_0(doc):
+    """Convert documents compliant with 1.0.0.alpha-3 to documents compliant with 1.0.0"""
 
     lenses = [
         _add_power_reference_location,
