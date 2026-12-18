@@ -79,7 +79,7 @@ def third_octave_noise():
         "weighting": "A", # What does this mean?
         # "one_third_octave": True, # Redundant on the sound_power_level matrix size
         # If octave, the 10 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
-        # If one_third_octave, the 29 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
+        # If one_third_octave, the 30 frequencies are: [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]
         "wind_speed": [5, 6, 7, 8, 9, 10],
         "reference": "Nacelle", # Included for clarity of reference location even if there's only one option - TBC if we need to provide other references?
         "sound_power_level": [
@@ -104,7 +104,7 @@ def octave_noise():
         "weighting": "A", # What does this mean?
         # "one_third_octave": False,  # Redundant on the sound_power_level matrix size
         # If octave, the 10 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
-        # If one_third_octave, the 29 frequencies are: [25, 31, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 6300, 8000, 10000, 12500, 16000, 20000]
+        # If one_third_octave, the 30 frequencies are: [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]
         "reference": "Nacelle", # Included for clarity of reference location even if there's only one option - TBC if we need to provide other references?
         "wind_speed": [5, 6, 7, 8, 9, 10],
         "sound_power_level": [
