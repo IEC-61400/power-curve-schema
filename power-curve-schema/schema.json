@@ -1504,7 +1504,6 @@
                 "$comment": "The acoustic_emissions property is not strictly required, in order to facilitate backward compatibility (entering data from existing power curve data sheets which may not contain this data). OEMs should treat this as required, however, and future versions of the standard should consider moving to requiring this field.",
                 "examples": [
                   {
-                    "$comment": "One third octave example, truncated in the wind speed dimension for brevity",
                     "margin": 2,
                     "weighting": "A",
                     "wind_speed": [5, 6, 7],
@@ -1535,7 +1534,6 @@
                     ]
                   },
                   {
-                    "$comment": "Full octave example, truncated in the wind speed dimension for brevity",
                     "margin": 2,
                     "weighting": "A",
                     "frequency": [
@@ -1558,7 +1556,6 @@
                     ]
                   },
                   {
-                    "$comment": "Total SPL example, truncated in the wind speed dimension for brevity",
                     "margin": 2,
                     "weighting": "A",
                     "wind_speed": [5, 6, 7],
