@@ -1,0 +1,10 @@
+{
+  "title": "Power Curve Schema",
+  "lint": {
+    "exclude": [
+      "description_trailing_period",
+      "top_level_examples",
+      "required_properties_in_properties"
+    ]
+  }
+}
