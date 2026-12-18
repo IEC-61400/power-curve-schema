@@ -45,3 +45,23 @@ def get_declared_shape(mode):
         raise ValueError(f"Axes should be numbered contiguously from 0, got {sorted(lengths)}")
 
     return tuple(lengths[axis] for axis in sorted(lengths))
+
+
+def get_parameter_range(mode, label):
+    """Get the (minimum, maximum) covered by the parameter with the given label in an operating mode, whether
+    the parameter is given as a single `value`, a `min`/`max` validity range or a list of `values` along an
+    axis (each of which may itself be a number or a `min`/`max` bin).
+    Raises a ValueError if the mode has no parameter with that label.
+    """
+    for parameter in mode["parameters"]:
+        if parameter["label"] != label:
+            continue
+        if "value" in parameter:
+            return (parameter["value"], parameter["value"])
+        if "values" not in parameter:
+            return (parameter["min"], parameter["max"])
+        lows = [value["min"] if isinstance(value, dict) else value for value in parameter["values"]]
+        highs = [value["max"] if isinstance(value, dict) else value for value in parameter["values"]]
+        return (min(lows), max(highs))
+
+    raise ValueError(f"Mode '{mode.get('label')}' has no '{label}' parameter")
