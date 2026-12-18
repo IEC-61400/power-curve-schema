@@ -11,7 +11,7 @@ jobs:
         uses: sourcemeta/jsonschema@v9.3.0
     
       - name: "Checkout code"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Lint JSONSchema"
         run: "jsonschema lint ./power-curve-schema/schema.json"
