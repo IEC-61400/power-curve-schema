@@ -87,18 +87,18 @@
       "examples": [12]
     },
     "available_hub_heights": {
-      "title": "Available hub heights",
+      "title": "Available hub heights [m]",
       "description": "Specify either a discrete list or a continuous range of available hub heights [m]. In the early stages of turbine or platform development, this range may not be known so may be omitted.",
       "anyOf": [
         {
-          "title": "Specify a range of available hub heights [m]",
+          "title": "Range of hub heights [m]",
           "type": "object",
           "description": "Specify a range of available hub heights [m]",
           "additionalProperties": false,
           "properties": {
             "min": {
               "type": "number",
-              "description": "Minium hub height [m]"
+              "description": "Minimum hub height [m]"
             },
             "max": {
               "type": "number",
@@ -108,7 +108,7 @@
           "required": ["min"]
         },
         {
-          "title": "Specify a list of discrete available hub heights [m]",
+          "title": "List of hub heights [m]",
           "type": "array",
           "description": "Specify a list of discrete available hub heights [m]",
           "items": {
