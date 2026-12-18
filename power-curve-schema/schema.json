@@ -51,7 +51,7 @@
         "items": { "$ref": "#/$defs/arrays/8d" }
       },
       "ndarray": {
-        "description": "An N-dimensional array of numeric values, where N can be 1 to 9, representing power, thrust coefficient, or rotor RPM varying with up to 9 independent parameters.",
+        "description": "An N-dimensional array of numeric values, where N can be 1 to 9, representing power, thrust coefficient, or rotor RPM varying with up to 9 independent parameters",
         "oneOf": [
           { "title": "1 Parameter (1D Array)", "$ref": "#/$defs/arrays/1d" },
           { "title": "2 Parameters (2D Array)", "$ref": "#/$defs/arrays/2d" },
@@ -438,14 +438,14 @@
     },
     "acoustic_emissions_margin": {
       "title": "Margin",
-      "description": "A recommended margin of error [dB] which may be added to the given sound power levels for practical use.",
+      "description": "A recommended margin of error [dB] which may be added to the given sound power levels for practical use",
       "type": "number",
       "examples": [0, 2],
       "minimum": 0
     },
     "acoustic_emissions_weighting": {
       "title": "Weighting",
-      "description": "Weighting filter that has been applied to sound power level measurements (see IEC 61672:2003 for definitions of curves).",
+      "description": "Weighting filter that has been applied to sound power level measurements (see IEC 61672:2003 for definitions of curves)",
       "enum": ["A", "B", "C", "D", "None"],
       "default": "None"
     },
@@ -651,7 +651,7 @@
         "model_name": {
           "type": "string",
           "title": "Model name",
-          "description": "Name of the turbine model as stated on the Type Certificate, Design Evaluation Conformity Statement or Statement of Compliance.",
+          "description": "Name of the turbine model as stated on the Type Certificate, Design Evaluation Conformity Statement or Statement of Compliance",
           "minLength": 1,
           "maxLength": 40,
           "examples": ["GT101"]
@@ -659,20 +659,20 @@
         "model_description": {
           "type": "string",
           "title": "Model description",
-          "description": "General description about the turbine model, eg for giving a brief overview in a turbine selection tool.",
+          "description": "General description about the turbine model, eg for giving a brief overview in a turbine selection tool",
           "examples": ["An example simple turbine with only one mode."]
         },
         "platform_name": {
           "type": "string",
           "title": "Platform name",
-          "description": "Optional name of the platform on which this turbine model is based.",
+          "description": "Optional name of the platform on which this turbine model is based",
           "maxLength": 40,
           "examples": ["1.x Series"]
         },
         "platform_description": {
           "type": "string",
           "title": "Platform description",
-          "description": "Optional general description of the platform on which this turbine model is based.",
+          "description": "Optional general description of the platform on which this turbine model is based",
           "examples": [
             "The 1.x Series platform was designed as a basis for a range of small-scale onshore turbines versatile for a range of site conditions."
           ]
@@ -707,7 +707,7 @@
         },
         "regulation_type": {
           "title": "Regulation type",
-          "description": "The regulation type of the turbine.",
+          "description": "The regulation type of the turbine",
           "enum": ["pitch", "stall", "other"]
         },
         "power_reference_location": {
@@ -857,7 +857,7 @@
                   "reference_wind_speed": {
                     "type": "number",
                     "title": "Reference wind speed 'Vref'",
-                    "description": "The 50-year return value of 10-minute average wind speed for which the turbine is certified [m/s]. Note: the Ve50 (the 3s gust wind speed) can be calculated from V50 according to the standard ratio",
+                    "description": "The 50-year return value of 10-minute average wind speed for which the turbine is certified [m/s]. Note: the Ve50 (the 3s gust wind speed) can be calculated from V50 according to the standard ratio.",
                     "examples": [50, 42.5, 37.5]
                   },
                   "weibull_shape_factor": {
@@ -891,7 +891,7 @@
           },
           "turbulence": {
             "title": "Turbulence category or distribution",
-            "description": "Specify the IEC turbulence category or one of several custom distributions.",
+            "description": "Specify the IEC turbulence category or one of several custom distributions",
             "anyOf": [
               {
                 "title": "Standard turbulence category",
@@ -1012,7 +1012,7 @@
               {
                 "title": "Normal and Extreme Turbulence Models (NETM) varying with Wind Speed and Lifetime Hours",
                 "type": "object",
-                "description": "Specify Normal Turbulence Model (NTM) as a function of wind speed and lifetime hours, and Extreme Turbulence Models (ETM) as a function of wind speed.",
+                "description": "Specify Normal Turbulence Model (NTM) as a function of wind speed and lifetime hours, and Extreme Turbulence Models (ETM) as a function of wind speed",
                 "required": [
                   "category",
                   "wind_speed",
@@ -1270,7 +1270,7 @@
               "description": {
                 "type": "string",
                 "title": "Mode description",
-                "description": "Short human readable text describing the purpose of this mode, which will be rendered into dropdowns and made searchable.",
+                "description": "Short human readable text describing the purpose of this mode, which will be rendered into dropdowns and made searchable",
                 "examples": [
                   "For general purpose operation in standard climates, or early stage site design",
                   "For use in noise-reduced situations eg close to population areas or sites of special scientific interest"
@@ -1483,7 +1483,7 @@
               },
               "power": {
                 "title": "Power Curve",
-                "description": "Electrical power values [W], defined as an N-D array (where N is the number of independent parameters) at the sample points described in the `parameters` property.",
+                "description": "Electrical power values [W], defined as an N-D array (where N is the number of independent parameters) at the sample points described in the `parameters` property",
                 "$ref": "#/$defs/arrays/ndarray"
               },
               "thrust_coefficient": {
@@ -1724,7 +1724,7 @@
                 "oneOf": [
                   {
                     "title": "Distance upstream",
-                    "description": "Wind speed is referenced at hub height, a specified number of rotor diameters upstream of the rotor disc, per IEC 61400-12-1.",
+                    "description": "Wind speed is referenced at hub height, a specified number of rotor diameters upstream of the rotor disc, per IEC 61400-12-1",
                     "type": "object",
                     "required": ["reference_type", "distance"],
                     "additionalProperties": false,
@@ -1793,17 +1793,17 @@
         "reference": {
           "type":"string",
           "title": "Reference",
-          "description": "An optional url reference to documentation describing contents of the additional.data property."
+          "description": "An optional url reference to documentation describing contents of the additional.data property"
         },
         "schema": {
           "type":"string",
           "title": "Schema",
-          "description": "An optional url reference to a schema describing contents of additional.data property."
+          "description": "An optional url reference to a schema describing contents of additional.data property"
         },
         "data": {
           "title": "Additional",
           "type": "object",
-          "description": "Add extra (e.g. manufacturer-specific) data to this field."
+          "description": "Add extra (e.g. manufacturer-specific) data to this field"
         }
       }
     }

@@ -13,6 +13,10 @@ jobs:
       - name: "Checkout code"
         uses: actions/checkout@v7
 
+      # The description_trailing_period rule (which requires that no description ends with a full stop)
+      # is excluded, because this schema uses a different convention:
+      #   - a description containing more than one sentence ends with a full stop
+      #   - a description that is a single sentence or phrase does not
       - name: "Lint JSONSchema"
-        run: "jsonschema lint ./power-curve-schema/schema.json"
+        run: "jsonschema lint ./power-curve-schema/schema.json --exclude description_trailing_period"
         
